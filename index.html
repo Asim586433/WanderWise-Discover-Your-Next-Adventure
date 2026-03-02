@@ -1,0 +1,2238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>WanderWise • Discover Your Next Adventure</title>
+    <meta name="description" content="Experience breathtaking destinations with expert local guides. Book unique tours and create memories that last forever.">
+    
+    <!-- Font Awesome Icons (minimal) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Google Fonts - Modern, clean typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== RESET & VARIABLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Modern Color Palette */
+            --primary: #3a5a9a;
+            --primary-light: #eef3ff;
+            --primary-dark: #1e3a6b;
+            --secondary: #ff8a5c;
+            --secondary-light: #fff1e8;
+            --accent: #9b6b9b;
+            --success: #2e7d5e;
+            --warning: #f4b740;
+            --danger: #d94a5d;
+            
+            /* Neutrals */
+            --dark: #1a2634;
+            --gray-800: #2d3a47;
+            --gray-600: #5a6874;
+            --gray-400: #9aa6b2;
+            --gray-200: #e1e6ec;
+            --gray-100: #f3f6fa;
+            --white: #ffffff;
+            
+            /* Gradients */
+            --gradient-1: linear-gradient(135deg, #3a5a9a 0%, #6a89c0 100%);
+            --gradient-2: linear-gradient(135deg, #ff8a5c 0%, #ffb088 100%);
+            --gradient-3: linear-gradient(135deg, #1a2634 0%, #2d3a47 100%);
+            
+            /* Shadows */
+            --shadow-sm: 0 4px 12px rgba(0,0,0,0.05);
+            --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+            --shadow-lg: 0 20px 40px rgba(0,0,0,0.12);
+            --shadow-hover: 0 30px 50px rgba(58,90,154,0.15);
+            
+            /* Border Radius */
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-full: 9999px;
+            
+            /* Transitions */
+            --transition-fast: 200ms ease;
+            --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+            
+            /* Spacing */
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 1.5rem;
+            --space-lg: 2rem;
+            --space-xl: 3rem;
+            --space-xxl: 5rem;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* ===== UTILITY CLASSES ===== */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+        }
+
+        .section {
+            padding: var(--space-xxl) 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: var(--space-md);
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto var(--space-xl);
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.875rem 2rem;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all var(--transition-base);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: var(--white);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary);
+            border: 2px solid var(--primary-light);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--dark);
+            border: 2px solid var(--gray-200);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* ===== HEADER & NAVIGATION ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem var(--space-lg);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: var(--space-lg);
+        }
+
+        .nav-link {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color var(--transition-fast);
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            transition: width var(--transition-base);
+            border-radius: var(--radius-full);
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Language & Currency Selectors */
+        .selector-group {
+            display: flex;
+            gap: var(--space-xs);
+            align-items: center;
+        }
+
+        .selector {
+            position: relative;
+        }
+
+        .selector-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--gray-100);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            font-weight: 500;
+            transition: all var(--transition-fast);
+        }
+
+        .selector-btn:hover {
+            background: var(--white);
+            border-color: var(--primary);
+        }
+
+        .selector-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 200px;
+            background: var(--white);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all var(--transition-base);
+            z-index: 100;
+            margin-top: 0.5rem;
+        }
+
+        .selector:hover .selector-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .selector-dropdown a {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: var(--dark);
+            text-decoration: none;
+            transition: background var(--transition-fast);
+        }
+
+        .selector-dropdown a:hover {
+            background: var(--gray-100);
+        }
+
+        .selector-dropdown a.active {
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        /* Cart Icon */
+        .cart-icon {
+            position: relative;
+            display: flex;
+            align-items: center;
+            color: var(--dark);
+            text-decoration: none;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--secondary);
+            color: var(--white);
+            font-size: 0.7rem;
+            font-weight: 600;
+            min-width: 18px;
+            height: 18px;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-menu-btn span {
+            width: 24px;
+            height: 2px;
+            background: var(--dark);
+            transition: all var(--transition-base);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            margin-top: 70px;
+            position: relative;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(26,38,52,0.8) 0%, rgba(45,58,71,0.6) 100%), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%233a5a9a" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,170.7C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover, cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            color: var(--white);
+            padding: 0 var(--space-lg);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(8px);
+            border-radius: var(--radius-full);
+            font-size: 0.875rem;
+            margin-bottom: var(--space-md);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: var(--space-md);
+            text-shadow: 2px 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, #ff8a5c, #ffb088);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: var(--space-lg);
+            opacity: 0.95;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: var(--space-sm);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-cta .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* Search Bar */
+        .search-bar {
+            max-width: 600px;
+            margin: var(--space-xl) auto 0;
+            display: flex;
+            background: var(--white);
+            border-radius: var(--radius-full);
+            padding: 0.5rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .search-bar input {
+            flex: 1;
+            border: none;
+            padding: 0 1.5rem;
+            font-size: 1rem;
+            outline: none;
+            background: transparent;
+        }
+
+        .search-bar button {
+            padding: 1rem 2rem;
+            background: var(--gradient-1);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .search-bar button:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ===== FEATURES SECTION ===== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-lg);
+            margin-top: var(--space-xl);
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: var(--space-xl);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-base);
+            text-align: center;
+            border: 1px solid var(--gray-200);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-1);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-md);
+            font-size: 2rem;
+            color: var(--white);
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: var(--space-sm);
+            color: var(--dark);
+        }
+
+        .feature-card p {
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+
+        /* ===== TOURS SECTION ===== */
+        .tours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-lg);
+            margin: var(--space-xl) 0;
+        }
+
+        .tour-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-base);
+            cursor: pointer;
+            border: 1px solid var(--gray-200);
+        }
+
+        .tour-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .tour-image {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .tour-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .tour-card:hover .tour-image img {
+            transform: scale(1.1);
+        }
+
+        .tour-badge {
+            position: absolute;
+            top: var(--space-sm);
+            right: var(--space-sm);
+            background: var(--secondary);
+            color: var(--white);
+            padding: 0.25rem 1rem;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tour-content {
+            padding: var(--space-lg);
+        }
+
+        .tour-meta {
+            display: flex;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-sm);
+            color: var(--gray-600);
+            font-size: 0.875rem;
+        }
+
+        .tour-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .tour-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+            color: var(--dark);
+        }
+
+        .tour-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            color: var(--warning);
+            margin-bottom: var(--space-sm);
+        }
+
+        .tour-rating span {
+            color: var(--gray-600);
+            margin-left: 0.25rem;
+        }
+
+        .tour-description {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+            margin-bottom: var(--space-md);
+            line-height: 1.6;
+        }
+
+        .tour-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: var(--space-sm);
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .tour-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .tour-price small {
+            font-size: 0.875rem;
+            font-weight: 400;
+            color: var(--gray-600);
+        }
+
+        .btn-add-tour {
+            background: var(--primary-light);
+            color: var(--primary);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .btn-add-tour:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* ===== DESTINATIONS SECTION ===== */
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-sm);
+            margin-top: var(--space-xl);
+        }
+
+        .destination-card {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            aspect-ratio: 1;
+            cursor: pointer;
+        }
+
+        .destination-card.large {
+            grid-column: span 2;
+            grid-row: span 2;
+            aspect-ratio: 2/1;
+        }
+
+        .destination-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .destination-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .destination-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: var(--space-lg);
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: var(--white);
+        }
+
+        .destination-overlay h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .destination-overlay p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        /* ===== TESTIMONIALS SECTION ===== */
+        .testimonials {
+            background: var(--gradient-3);
+            color: var(--white);
+        }
+
+        .testimonials .section-title {
+            -webkit-text-fill-color: var(--white);
+            background: none;
+        }
+
+        .testimonials-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            display: none;
+        }
+
+        .testimonial-card.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .testimonial-content {
+            text-align: center;
+        }
+
+        .testimonial-content i {
+            font-size: 3rem;
+            opacity: 0.3;
+            margin-bottom: var(--space-md);
+        }
+
+        .testimonial-content p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: var(--space-lg);
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+        }
+
+        .testimonial-author img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid var(--white);
+        }
+
+        .testimonial-author h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .testimonial-author p {
+            font-size: 0.875rem;
+            opacity: 0.8;
+            margin: 0;
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-sm);
+            margin-top: var(--space-xl);
+        }
+
+        .slider-control {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: var(--white);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            font-size: 1.2rem;
+        }
+
+        .slider-control:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        /* ===== NEWSLETTER SECTION ===== */
+        .newsletter {
+            background: var(--primary-light);
+        }
+
+        .newsletter-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            font-size: 2rem;
+            color: var(--primary-dark);
+            margin-bottom: var(--space-sm);
+        }
+
+        .newsletter p {
+            color: var(--gray-600);
+            margin-bottom: var(--space-lg);
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-sm);
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: 2px solid transparent;
+            border-radius: var(--radius-full);
+            font-size: 1rem;
+            outline: none;
+            transition: all var(--transition-base);
+        }
+
+        .newsletter-form input:focus {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .newsletter-form button {
+            padding: 1rem 2rem;
+            background: var(--gradient-1);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .newsletter-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .newsletter-note {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: var(--space-xxl) 0 var(--space-lg);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-xl);
+            margin-bottom: var(--space-xl);
+        }
+
+        .footer-col h4 {
+            font-size: 1.1rem;
+            margin-bottom: var(--space-md);
+            color: var(--white);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: var(--space-sm);
+        }
+
+        .footer-col ul li a {
+            color: var(--gray-400);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--white);
+        }
+
+        .social-links {
+            display: flex;
+            gap: var(--space-sm);
+            margin-top: var(--space-md);
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all var(--transition-base);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            padding-top: var(--space-lg);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+        }
+
+        .footer-lang select {
+            background: rgba(255,255,255,0.1);
+            color: var(--white);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .footer-lang select option {
+            background: var(--dark);
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: var(--space-lg);
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1.25rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray-600);
+        }
+
+        .modal-body {
+            padding: var(--space-lg);
+        }
+
+        /* ===== NOTIFICATION ===== */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            padding: 1rem 2rem;
+            background: var(--white);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            z-index: 9999;
+            animation: slideIn 0.3s ease;
+            border-left: 4px solid var(--primary);
+        }
+
+        .notification.success {
+            border-left-color: var(--success);
+        }
+
+        .notification.error {
+            border-left-color: var(--danger);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* ===== CART PAGE ===== */
+        .cart-page {
+            margin-top: 90px;
+            padding: var(--space-xl) 0;
+        }
+
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--space-xl);
+        }
+
+        .cart-items {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            padding: var(--space-lg);
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: auto 1fr auto auto auto;
+            gap: var(--space-md);
+            align-items: center;
+            padding: var(--space-md) 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .cart-item img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: var(--radius-md);
+        }
+
+        .cart-item-info h3 {
+            margin-bottom: 0.25rem;
+        }
+
+        .cart-item-info p {
+            color: var(--gray-600);
+            font-size: 0.875rem;
+        }
+
+        .cart-quantity {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border: 1px solid var(--gray-200);
+            background: var(--white);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .quantity-btn:hover {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        .cart-summary {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            padding: var(--space-lg);
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--space-sm);
+            padding-bottom: var(--space-sm);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .summary-total {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: var(--space-md) 0;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gradient-1);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ===== MEDIA QUERIES ===== */
+        @media (max-width: 992px) {
+            .destinations-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: flex;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: var(--space-xl);
+                gap: var(--space-md);
+                box-shadow: var(--shadow-lg);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all var(--transition-base);
+            }
+            
+            .nav-menu.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .mobile-menu-btn.active span:nth-child(1) {
+                transform: rotate(45deg) translate(8px, 8px);
+            }
+            
+            .mobile-menu-btn.active span:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .mobile-menu-btn.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -7px);
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .search-bar {
+                flex-direction: column;
+                border-radius: var(--radius-md);
+                background: transparent;
+                gap: var(--space-sm);
+            }
+            
+            .search-bar input {
+                background: var(--white);
+                border-radius: var(--radius-full);
+                padding: 1rem 1.5rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .destinations-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .destination-card.large {
+                grid-column: auto;
+                grid-row: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <nav class="nav">
+            <a href="#" class="logo">WanderWise</a>
+            
+            <div class="nav-menu" id="navMenu">
+                <a href="#" class="nav-link">Home</a>
+                <a href="#tours" class="nav-link">Tours</a>
+                <a href="#destinations" class="nav-link">Destinations</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                
+                <div class="selector-group">
+                    <!-- Language Selector -->
+                    <div class="selector">
+                        <button class="selector-btn" id="langBtn">
+                            <i class="fas fa-globe"></i>
+                            <span id="currentLang">EN</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="selector-dropdown" id="langDropdown">
+                            <a href="#" data-lang="en" class="active">🇬🇧 English</a>
+                            <a href="#" data-lang="es">🇪🇸 Español</a>
+                            <a href="#" data-lang="fr">🇫🇷 Français</a>
+                            <a href="#" data-lang="de">🇩🇪 Deutsch</a>
+                            <a href="#" data-lang="it">🇮🇹 Italiano</a>
+                            <a href="#" data-lang="pt">🇵🇹 Português</a>
+                            <a href="#" data-lang="ru">🇷🇺 Русский</a>
+                            <a href="#" data-lang="zh">🇨🇳 中文</a>
+                            <a href="#" data-lang="ja">🇯🇵 日本語</a>
+                            <a href="#" data-lang="ar">🇸🇦 العربية</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Currency Selector -->
+                    <div class="selector">
+                        <button class="selector-btn" id="currencyBtn">
+                            <i class="fas fa-dollar-sign"></i>
+                            <span id="currentCurrency">USD</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="selector-dropdown" id="currencyDropdown">
+                            <a href="#" data-currency="USD" class="active">USD $</a>
+                            <a href="#" data-currency="EUR">EUR €</a>
+                            <a href="#" data-currency="GBP">GBP £</a>
+                            <a href="#" data-currency="JPY">JPY ¥</a>
+                            <a href="#" data-currency="AUD">AUD $</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="#" class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">
+                <i class="fas fa-plane"></i> Explore the World
+            </span>
+            <h1 class="hero-title">
+                Discover Your <span>Next Adventure</span>
+            </h1>
+            <p class="hero-subtitle">
+                Experience breathtaking destinations with expert local guides. Create memories that last forever.
+            </p>
+            <div class="hero-cta">
+                <a href="#tours" class="btn btn-primary">
+                    <i class="fas fa-search"></i> Explore Tours
+                </a>
+                <a href="#destinations" class="btn btn-secondary">
+                    <i class="fas fa-map-marker-alt"></i> View Destinations
+                </a>
+            </div>
+            
+            <div class="search-bar">
+                <input type="text" placeholder="Where do you want to go?" id="searchInput">
+                <button id="searchBtn">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="section" id="features">
+        <div class="container">
+            <h2 class="section-title">Why Travel With Us</h2>
+            <p class="section-subtitle">We go above and beyond to make your journey unforgettable</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Expert Local Guides</h3>
+                    <p>Knowledgeable locals who know every hidden gem and share authentic stories</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Safe & Secure</h3>
+                    <p>24/7 support and comprehensive travel insurance included with every booking</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tag"></i>
+                    </div>
+                    <h3>Best Price Guarantee</h3>
+                    <p>We match any legitimate price and offer flexible cancellation options</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-camera-retro"></i>
+                    </div>
+                    <h3>Unique Experiences</h3>
+                    <p>Off-the-beaten-path adventures you won't find in any guidebook</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOURS SECTION -->
+    <section class="section" id="tours">
+        <div class="container">
+            <h2 class="section-title">Popular Tours</h2>
+            <p class="section-subtitle">Hand-picked experiences loved by travelers worldwide</p>
+            
+            <div class="tours-grid" id="toursGrid">
+                <!-- Tours will be loaded by JavaScript -->
+            </div>
+            
+            <div style="text-align: center; margin-top: var(--space-xl);">
+                <a href="#" class="btn btn-outline" id="viewAllBtn">
+                    View All Tours <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- DESTINATIONS SECTION -->
+    <section class="section" id="destinations">
+        <div class="container">
+            <h2 class="section-title">Popular Destinations</h2>
+            <p class="section-subtitle">Explore our most loved destinations around the globe</p>
+            
+            <div class="destinations-grid">
+                <div class="destination-card large">
+                    <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&auto=format" alt="Paris">
+                    <div class="destination-overlay">
+                        <h3>Paris</h3>
+                        <p>235 tours available</p>
+                    </div>
+                </div>
+                
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&auto=format" alt="Tokyo">
+                    <div class="destination-overlay">
+                        <h3>Tokyo</h3>
+                        <p>189 tours</p>
+                    </div>
+                </div>
+                
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=600&auto=format" alt="Rome">
+                    <div class="destination-overlay">
+                        <h3>Rome</h3>
+                        <p>156 tours</p>
+                    </div>
+                </div>
+                
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=600&auto=format" alt="Kyoto">
+                    <div class="destination-overlay">
+                        <h3>Kyoto</h3>
+                        <p>98 tours</p>
+                    </div>
+                </div>
+                
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1523906834658-6e24e2384f88?w=600&auto=format" alt="Venice">
+                    <div class="destination-overlay">
+                        <h3>Venice</h3>
+                        <p>112 tours</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="section testimonials">
+        <div class="container">
+            <h2 class="section-title">What Travelers Say</h2>
+            <p class="section-subtitle">Real experiences from real travelers</p>
+            
+            <div class="testimonials-slider" id="testimonialsSlider">
+                <div class="testimonial-card active">
+                    <div class="testimonial-content">
+                        <i class="fas fa-quote-right"></i>
+                        <p>"The local guide in Bali took us to hidden waterfalls we never would have found. Absolutely incredible experience!"</p>
+                        <div class="testimonial-author">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah">
+                            <div>
+                                <h4>Sarah Johnson</h4>
+                                <p>United Kingdom</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <i class="fas fa-quote-right"></i>
+                        <p>"Perfect organization from start to finish. The Japanese cultural tour exceeded all my expectations."</p>
+                        <div class="testimonial-author">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael">
+                            <div>
+                                <h4>Michael Chen</h4>
+                                <p>Canada</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <i class="fas fa-quote-right"></i>
+                        <p>"Best travel decision ever! The Italian food tour was amazing. Already booking my next trip."</p>
+                        <div class="testimonial-author">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Emma">
+                            <div>
+                                <h4>Emma Laurent</h4>
+                                <p>France</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="slider-controls">
+                <button class="slider-control" id="sliderPrev">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <button class="slider-control" id="sliderNext">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER SECTION -->
+    <section class="section newsletter">
+        <div class="container">
+            <div class="newsletter-container">
+                <h2>Get Travel Inspiration</h2>
+                <p>Subscribe to receive exclusive offers, travel tips, and destination guides</p>
+                
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="Enter your email" required id="newsletterEmail">
+                    <button type="submit">
+                        <i class="fas fa-paper-plane"></i> Subscribe
+                    </button>
+                </form>
+                
+                <p class="newsletter-note">
+                    <i class="fas fa-lock"></i> We respect your privacy. Unsubscribe anytime.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Our Team</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Connect With Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    
+                    <div style="margin-top: var(--space-md);">
+                        <p style="color: var(--gray-400);">Payment Methods</p>
+                        <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                            <i class="fab fa-cc-visa fa-2x"></i>
+                            <i class="fab fa-cc-mastercard fa-2x"></i>
+                            <i class="fab fa-cc-amex fa-2x"></i>
+                            <i class="fab fa-cc-paypal fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Download App</h4>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <a href="#" style="background: rgba(255,255,255,0.1); padding: 0.75rem; border-radius: var(--radius-md); text-align: center; text-decoration: none; color: var(--white);">
+                            <i class="fab fa-apple"></i> App Store
+                        </a>
+                        <a href="#" style="background: rgba(255,255,255,0.1); padding: 0.75rem; border-radius: var(--radius-md); text-align: center; text-decoration: none; color: var(--white);">
+                            <i class="fab fa-google-play"></i> Google Play
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 WanderWise. All rights reserved.</p>
+                
+                <div class="footer-lang">
+                    <select id="footerLang">
+                        <option value="en">English</option>
+                        <option value="es">Español</option>
+                        <option value="fr">Français</option>
+                        <option value="de">Deutsch</option>
+                        <option value="it">Italiano</option>
+                        <option value="pt">Português</option>
+                        <option value="ru">Русский</option>
+                        <option value="zh">中文</option>
+                        <option value="ja">日本語</option>
+                        <option value="ar">العربية</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CART MODAL -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Shopping Cart <span id="modalCartCount">(0)</span></h3>
+                <button class="modal-close" id="closeCartModal">&times;</button>
+            </div>
+            <div class="modal-body" id="cartModalBody">
+                <div id="modalCartItems">
+                    <!-- Cart items will be loaded here -->
+                </div>
+                
+                <div style="margin-top: var(--space-lg); padding-top: var(--space-lg); border-top: 1px solid var(--gray-200);">
+                    <div style="display: flex; justify-content: space-between; font-weight: bold; margin-bottom: var(--space-md);">
+                        <span>Total:</span>
+                        <span id="modalCartTotal">$0</span>
+                    </div>
+                    
+                    <button class="checkout-btn" id="modalCheckoutBtn">
+                        Proceed to Checkout
+                    </button>
+                    
+                    <button class="btn btn-outline" style="width: 100%; margin-top: 0.5rem;" id="continueShoppingBtn">
+                        Continue Shopping
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== COMPLETE FUNCTIONALITY ====================
+        
+        (function() {
+            'use strict';
+            
+            // State Management
+            const state = {
+                currentLanguage: 'en',
+                currentCurrency: 'USD',
+                cart: {
+                    items: [],
+                    count: 0,
+                    total: 0
+                },
+                exchangeRates: {
+                    USD: 1,
+                    EUR: 0.92,
+                    GBP: 0.79,
+                    JPY: 150.5,
+                    AUD: 1.52
+                },
+                tours: [
+                    {
+                        id: 1,
+                        name: 'Paris Explorer',
+                        location: 'Paris, France',
+                        image: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400&auto=format',
+                        duration: '5 days',
+                        groupSize: '8-12',
+                        rating: 4.8,
+                        reviews: 234,
+                        description: 'Discover the magic of Paris with local guides. Visit Eiffel Tower, Louvre, and hidden gems.',
+                        price: 1299,
+                        badge: 'Best Seller'
+                    },
+                    {
+                        id: 2,
+                        name: 'Bali Adventure',
+                        location: 'Bali, Indonesia',
+                        image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400&auto=format',
+                        duration: '7 days',
+                        groupSize: '6-10',
+                        rating: 4.9,
+                        reviews: 189,
+                        description: 'Experience the spiritual side of Bali. Temples, rice terraces, and pristine beaches.',
+                        price: 899,
+                        badge: 'Top Rated'
+                    },
+                    {
+                        id: 3,
+                        name: 'Italian Romance',
+                        location: 'Rome, Italy',
+                        image: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=400&auto=format',
+                        duration: '8 days',
+                        groupSize: '8-14',
+                        rating: 4.7,
+                        reviews: 156,
+                        description: 'From Rome to Venice, experience la dolce vita with authentic Italian experiences.',
+                        price: 1599,
+                        badge: 'Popular'
+                    },
+                    {
+                        id: 4,
+                        name: 'Tokyo Discovery',
+                        location: 'Tokyo, Japan',
+                        image: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=400&auto=format',
+                        duration: '6 days',
+                        groupSize: '4-8',
+                        rating: 4.9,
+                        reviews: 203,
+                        description: 'Immerse yourself in Japanese culture. Modern Tokyo meets ancient traditions.',
+                        price: 1899,
+                        badge: 'New'
+                    },
+                    {
+                        id: 5,
+                        name: 'Santorini Escape',
+                        location: 'Santorini, Greece',
+                        image: 'https://images.unsplash.com/photo-1523906834658-6e24e2384f88?w=400&auto=format',
+                        duration: '6 days',
+                        groupSize: '6-10',
+                        rating: 4.9,
+                        reviews: 178,
+                        description: 'Experience stunning sunsets and white-washed buildings in this paradise.',
+                        price: 1499,
+                        badge: 'Romantic'
+                    },
+                    {
+                        id: 6,
+                        name: 'Machu Picchu Trek',
+                        location: 'Cusco, Peru',
+                        image: 'https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=400&auto=format',
+                        duration: '9 days',
+                        groupSize: '8-12',
+                        rating: 4.9,
+                        reviews: 145,
+                        description: 'Hike the Inca Trail to the ancient citadel of Machu Picchu.',
+                        price: 2199,
+                        badge: 'Adventure'
+                    },
+                    {
+                        id: 7,
+                        name: 'African Safari',
+                        location: 'Nairobi, Kenya',
+                        image: 'https://images.unsplash.com/photo-1516426122078-c23e76319801?w=400&auto=format',
+                        duration: '10 days',
+                        groupSize: '6-8',
+                        rating: 5.0,
+                        reviews: 167,
+                        description: 'Witness the Big Five in their natural habitat on this luxury safari.',
+                        price: 3299,
+                        badge: 'Luxury'
+                    },
+                    {
+                        id: 8,
+                        name: 'Northern Lights',
+                        location: 'Reykjavik, Iceland',
+                        image: 'https://images.unsplash.com/photo-1483347756197-71ef80e95f73?w=400&auto=format',
+                        duration: '5 days',
+                        groupSize: '4-6',
+                        rating: 4.8,
+                        reviews: 123,
+                        description: 'Chase the aurora borealis in Iceland\'s winter wonderland.',
+                        price: 1799,
+                        badge: 'Bucket List'
+                    }
+                ]
+            };
+
+            // DOM Elements
+            const elements = {
+                toursGrid: document.getElementById('toursGrid'),
+                cartCount: document.getElementById('cartCount'),
+                cartIcon: document.getElementById('cartIcon'),
+                cartModal: document.getElementById('cartModal'),
+                modalCartItems: document.getElementById('modalCartItems'),
+                modalCartTotal: document.getElementById('modalCartTotal'),
+                modalCartCount: document.getElementById('modalCartCount'),
+                closeCartModal: document.getElementById('closeCartModal'),
+                continueShoppingBtn: document.getElementById('continueShoppingBtn'),
+                modalCheckoutBtn: document.getElementById('modalCheckoutBtn'),
+                mobileMenuBtn: document.getElementById('mobileMenuBtn'),
+                navMenu: document.getElementById('navMenu'),
+                langLinks: document.querySelectorAll('[data-lang]'),
+                currencyLinks: document.querySelectorAll('[data-currency]'),
+                currentLang: document.getElementById('currentLang'),
+                currentCurrency: document.getElementById('currentCurrency'),
+                footerLang: document.getElementById('footerLang'),
+                newsletterForm: document.getElementById('newsletterForm'),
+                newsletterEmail: document.getElementById('newsletterEmail'),
+                searchBtn: document.getElementById('searchBtn'),
+                searchInput: document.getElementById('searchInput'),
+                sliderPrev: document.getElementById('sliderPrev'),
+                sliderNext: document.getElementById('sliderNext')
+            };
+
+            // ==================== CART FUNCTIONS ====================
+            
+            function loadCart() {
+                const savedCart = localStorage.getItem('wanderwise_cart');
+                if (savedCart) {
+                    try {
+                        state.cart = JSON.parse(savedCart);
+                    } catch (e) {
+                        resetCart();
+                    }
+                } else {
+                    resetCart();
+                }
+                updateCartDisplay();
+            }
+
+            function resetCart() {
+                state.cart = { items: [], count: 0, total: 0 };
+            }
+
+            function saveCart() {
+                localStorage.setItem('wanderwise_cart', JSON.stringify(state.cart));
+            }
+
+            function updateCartDisplay() {
+                if (elements.cartCount) {
+                    elements.cartCount.textContent = state.cart.count || 0;
+                }
+                
+                if (elements.modalCartCount) {
+                    elements.modalCartCount.textContent = `(${state.cart.count || 0})`;
+                }
+            }
+
+            function addToCart(tour) {
+                const existingItem = state.cart.items.find(item => item.id === tour.id);
+                
+                if (existingItem) {
+                    existingItem.quantity = (existingItem.quantity || 1) + 1;
+                } else {
+                    state.cart.items.push({
+                        id: tour.id,
+                        name: tour.name,
+                        price: tour.price,
+                        image: tour.image,
+                        quantity: 1
+                    });
+                }
+                
+                state.cart.count = state.cart.items.reduce((sum, item) => sum + (item.quantity || 1), 0);
+                state.cart.total = state.cart.items.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0);
+                
+                saveCart();
+                updateCartDisplay();
+                renderCartModal();
+                showNotification(`${tour.name} added to cart!`, 'success');
+            }
+
+            function removeFromCart(tourId) {
+                state.cart.items = state.cart.items.filter(item => item.id !== tourId);
+                state.cart.count = state.cart.items.reduce((sum, item) => sum + (item.quantity || 1), 0);
+                state.cart.total = state.cart.items.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0);
+                
+                saveCart();
+                updateCartDisplay();
+                renderCartModal();
+            }
+
+            function updateQuantity(tourId, change) {
+                const item = state.cart.items.find(item => item.id === tourId);
+                if (!item) return;
+                
+                const newQuantity = (item.quantity || 1) + change;
+                
+                if (newQuantity < 1) {
+                    removeFromCart(tourId);
+                    return;
+                }
+                
+                if (newQuantity > 10) {
+                    showNotification('Maximum quantity is 10', 'error');
+                    return;
+                }
+                
+                item.quantity = newQuantity;
+                state.cart.count = state.cart.items.reduce((sum, item) => sum + (item.quantity || 1), 0);
+                state.cart.total = state.cart.items.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0);
+                
+                saveCart();
+                updateCartDisplay();
+                renderCartModal();
+            }
+
+            function renderCartModal() {
+                if (!elements.modalCartItems) return;
+                
+                if (state.cart.items.length === 0) {
+                    elements.modalCartItems.innerHTML = `
+                        <div style="text-align: center; padding: var(--space-xl);">
+                            <i class="fas fa-shopping-bag" style="font-size: 3rem; color: var(--gray-400);"></i>
+                            <p style="margin-top: var(--space-md); color: var(--gray-600);">Your cart is empty</p>
+                            <button class="btn btn-primary" style="margin-top: var(--space-md);" onclick="document.getElementById('closeCartModal').click()">
+                                Continue Shopping
+                            </button>
+                        </div>
+                    `;
+                    if (elements.modalCartTotal) elements.modalCartTotal.textContent = '$0';
+                    return;
+                }
+                
+                let html = '';
+                state.cart.items.forEach(item => {
+                    html += `
+                        <div style="display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-sm); padding: var(--space-sm) 0; border-bottom: 1px solid var(--gray-200);">
+                            <img src="${item.image}" alt="${item.name}" style="width: 60px; height: 60px; object-fit: cover; border-radius: var(--radius-sm);">
+                            <div>
+                                <h4 style="font-size: 0.95rem; margin-bottom: 0.25rem;">${item.name}</h4>
+                                <p style="color: var(--gray-600); font-size: 0.875rem;">$${item.price}</p>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <button class="quantity-btn" onclick="updateCartQuantity(${item.id}, -1)">−</button>
+                                <span style="min-width: 30px; text-align: center;">${item.quantity || 1}</span>
+                                <button class="quantity-btn" onclick="updateCartQuantity(${item.id}, 1)">+</button>
+                                <button onclick="removeFromCart(${item.id})" style="background: none; border: none; color: var(--danger); cursor: pointer; margin-left: 0.5rem;">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                elements.modalCartItems.innerHTML = html;
+                
+                if (elements.modalCartTotal) {
+                    const rate = state.exchangeRates[state.currentCurrency] || 1;
+                    const convertedTotal = state.cart.total * rate;
+                    const formatter = new Intl.NumberFormat('en-US', { style: 'currency', currency: state.currentCurrency });
+                    elements.modalCartTotal.textContent = formatter.format(convertedTotal);
+                }
+            }
+
+            // ==================== LANGUAGE FUNCTIONS ====================
+            
+            function switchLanguage(lang) {
+                state.currentLanguage = lang;
+                document.documentElement.lang = lang;
+                document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+                
+                if (elements.currentLang) {
+                    elements.currentLang.textContent = lang.toUpperCase();
+                }
+                
+                elements.langLinks.forEach(link => {
+                    link.classList.toggle('active', link.dataset.lang === lang);
+                });
+                
+                if (elements.footerLang) {
+                    elements.footerLang.value = lang;
+                }
+                
+                localStorage.setItem('wanderwise_lang', lang);
+                showNotification(`Language changed to ${lang.toUpperCase()}`, 'success');
+            }
+
+            // ==================== CURRENCY FUNCTIONS ====================
+            
+            function switchCurrency(currency) {
+                state.currentCurrency = currency;
+                
+                if (elements.currentCurrency) {
+                    elements.currentCurrency.textContent = currency;
+                }
+                
+                elements.currencyLinks.forEach(link => {
+                    link.classList.toggle('active', link.dataset.currency === currency);
+                });
+                
+                updatePrices();
+                renderCartModal();
+                localStorage.setItem('wanderwise_currency', currency);
+                showNotification(`Currency changed to ${currency}`, 'success');
+            }
+
+            function updatePrices() {
+                const rate = state.exchangeRates[state.currentCurrency] || 1;
+                const formatter = new Intl.NumberFormat('en-US', { 
+                    style: 'currency', 
+                    currency: state.currentCurrency,
+                    minimumFractionDigits: 0,
+                    maximumFractionDigits: 0
+                });
+                
+                document.querySelectorAll('[data-price]').forEach(el => {
+                    const price = parseFloat(el.dataset.price);
+                    el.textContent = formatter.format(price * rate);
+                });
+            }
+
+            // ==================== TOURS RENDERING ====================
+            
+            function renderTours() {
+                if (!elements.toursGrid) return;
+                
+                elements.toursGrid.innerHTML = state.tours.slice(0, 6).map(tour => `
+                    <div class="tour-card" onclick="window.location.href='#tour-${tour.id}'">
+                        <div class="tour-image">
+                            <img src="${tour.image}" alt="${tour.name}" loading="lazy">
+                            <span class="tour-badge">${tour.badge}</span>
+                        </div>
+                        <div class="tour-content">
+                            <div class="tour-meta">
+                                <span><i class="far fa-clock"></i> ${tour.duration}</span>
+                                <span><i class="fas fa-users"></i> ${tour.groupSize}</span>
+                            </div>
+                            <h3 class="tour-title">${tour.name}</h3>
+                            <div class="tour-rating">
+                                <i class="fas fa-star"></i>
+                                <span>${tour.rating} (${tour.reviews} reviews)</span>
+                            </div>
+                            <p class="tour-description">${tour.description}</p>
+                            <div class="tour-footer">
+                                <div class="tour-price">
+                                    <small>from</small> 
+                                    <span data-price="${tour.price}">$${tour.price.toLocaleString()}</span>
+                                </div>
+                                <button class="btn-add-tour" onclick="event.stopPropagation(); addToCart({
+                                    id: ${tour.id},
+                                    name: '${tour.name}',
+                                    price: ${tour.price},
+                                    image: '${tour.image}'
+                                })">
+                                    <i class="fas fa-shopping-bag"></i> Add
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                updatePrices();
+            }
+
+            // ==================== TESTIMONIALS SLIDER ====================
+            
+            let currentTestimonial = 0;
+            const testimonialCards = document.querySelectorAll('.testimonial-card');
+            
+            function showTestimonial(index) {
+                testimonialCards.forEach((card, i) => {
+                    card.classList.toggle('active', i === index);
+                });
+            }
+
+            function nextTestimonial() {
+                currentTestimonial = (currentTestimonial + 1) % testimonialCards.length;
+                showTestimonial(currentTestimonial);
+            }
+
+            function prevTestimonial() {
+                currentTestimonial = (currentTestimonial - 1 + testimonialCards.length) % testimonialCards.length;
+                showTestimonial(currentTestimonial);
+            }
+
+            // ==================== NOTIFICATION ====================
+            
+            function showNotification(message, type = 'info') {
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                notification.innerHTML = `
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-info-circle'}"></i>
+                    <span>${message}</span>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.animation = 'slideIn 0.3s reverse';
+                    setTimeout(() => notification.remove(), 300);
+                }, 3000);
+            }
+
+            // ==================== SEARCH FUNCTION ====================
+            
+            function handleSearch() {
+                const query = elements.searchInput?.value.trim().toLowerCase();
+                if (!query) {
+                    showNotification('Please enter a search term', 'error');
+                    return;
+                }
+                
+                const results = state.tours.filter(tour => 
+                    tour.name.toLowerCase().includes(query) || 
+                    tour.location.toLowerCase().includes(query) ||
+                    tour.description.toLowerCase().includes(query)
+                );
+                
+                if (results.length === 0) {
+                    showNotification('No tours found matching your search', 'error');
+                } else {
+                    showNotification(`Found ${results.length} tours matching "${query}"`, 'success');
+                    // In a real app, you'd redirect to search results page
+                }
+            }
+
+            // ==================== NEWSLETTER ====================
+            
+            function handleNewsletter(e) {
+                e.preventDefault();
+                const email = elements.newsletterEmail?.value;
+                
+                if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    showNotification('Please enter a valid email address', 'error');
+                    return;
+                }
+                
+                showNotification('Successfully subscribed to newsletter!', 'success');
+                elements.newsletterForm.reset();
+            }
+
+            // ==================== MOBILE MENU ====================
+            
+            function toggleMobileMenu() {
+                elements.navMenu.classList.toggle('active');
+                elements.mobileMenuBtn.classList.toggle('active');
+                document.body.style.overflow = elements.navMenu.classList.contains('active') ? 'hidden' : '';
+            }
+
+            // ==================== INITIALIZATION ====================
+            
+            function init() {
+                // Load saved preferences
+                const savedLang = localStorage.getItem('wanderwise_lang');
+                const savedCurrency = localStorage.getItem('wanderwise_currency');
+                
+                if (savedLang && ['en','es','fr','de','it','pt','ru','zh','ja','ar'].includes(savedLang)) {
+                    switchLanguage(savedLang);
+                }
+                
+                if (savedCurrency && ['USD','EUR','GBP','JPY','AUD'].includes(savedCurrency)) {
+                    switchCurrency(savedCurrency);
+                }
+                
+                loadCart();
+                renderTours();
+                
+                // Auto-advance testimonials
+                if (testimonialCards.length > 0) {
+                    setInterval(nextTestimonial, 5000);
+                }
+                
+                // Event Listeners
+                
+                // Language switchers
+                elements.langLinks.forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        switchLanguage(link.dataset.lang);
+                    });
+                });
+                
+                // Currency switchers
+                elements.currencyLinks.forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        switchCurrency(link.dataset.currency);
+                    });
+                });
+                
+                // Footer language select
+                if (elements.footerLang) {
+                    elements.footerLang.addEventListener('change', (e) => {
+                        switchLanguage(e.target.value);
+                    });
+                }
+                
+                // Cart icon
+                if (elements.cartIcon) {
+                    elements.cartIcon.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        renderCartModal();
+                        elements.cartModal.classList.add('active');
+                    });
+                }
+                
+                // Close cart modal
+                if (elements.closeCartModal) {
+                    elements.closeCartModal.addEventListener('click', () => {
+                        elements.cartModal.classList.remove('active');
+                    });
+                }
+                
+                // Continue shopping
+                if (elements.continueShoppingBtn) {
+                    elements.continueShoppingBtn.addEventListener('click', () => {
+                        elements.cartModal.classList.remove('active');
+                    });
+                }
+                
+                // Modal checkout
+                if (elements.modalCheckoutBtn) {
+                    elements.modalCheckoutBtn.addEventListener('click', () => {
+                        if (state.cart.items.length === 0) {
+                            showNotification('Your cart is empty', 'error');
+                            return;
+                        }
+                        showNotification('Proceeding to checkout...', 'success');
+                        elements.cartModal.classList.remove('active');
+                    });
+                }
+                
+                // Mobile menu
+                if (elements.mobileMenuBtn) {
+                    elements.mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+                }
+                
+                // Close mobile menu on link click
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.addEventListener('click', () => {
+                        elements.navMenu.classList.remove('active');
+                        elements.mobileMenuBtn.classList.remove('active');
+                        document.body.style.overflow = '';
+                    });
+                });
+                
+                // Newsletter
+                if (elements.newsletterForm) {
+                    elements.newsletterForm.addEventListener('submit', handleNewsletter);
+                }
+                
+                // Search
+                if (elements.searchBtn) {
+                    elements.searchBtn.addEventListener('click', handleSearch);
+                }
+                
+                if (elements.searchInput) {
+                    elements.searchInput.addEventListener('keypress', (e) => {
+                        if (e.key === 'Enter') handleSearch();
+                    });
+                }
+                
+                // Testimonials slider
+                if (elements.sliderPrev) {
+                    elements.sliderPrev.addEventListener('click', prevTestimonial);
+                }
+                
+                if (elements.sliderNext) {
+                    elements.sliderNext.addEventListener('click', nextTestimonial);
+                }
+                
+                // View all button
+                const viewAllBtn = document.getElementById('viewAllBtn');
+                if (viewAllBtn) {
+                    viewAllBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        showNotification('Loading all tours...', 'success');
+                    });
+                }
+                
+                // Close modal on outside click
+                window.addEventListener('click', (e) => {
+                    if (e.target === elements.cartModal) {
+                        elements.cartModal.classList.remove('active');
+                    }
+                });
+                
+                console.log('Website initialized successfully!');
+            }
+
+            // Expose functions globally
+            window.addToCart = addToCart;
+            window.removeFromCart = removeFromCart;
+            window.updateCartQuantity = updateQuantity;
+
+            // Start everything
+            document.addEventListener('DOMContentLoaded', init);
+        })();
+    </script>
+</body>
+</html>
